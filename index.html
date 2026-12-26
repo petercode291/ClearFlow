@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Pocketwise is a private, offline-first personal finance tracker. Your financial data stays on your device.">
+  <title>Pocketwise — Personal Finance</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Pocketwise home"><span class="brand-mark">p</span><span>Pocketwise</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="transactions"><span>↕</span> Transactions</button>
+        <button class="nav-item" data-page="budgets"><span>◷</span> Budgets</button>
+        <button class="nav-item" data-page="goals"><span>◎</span> Savings goals</button>
+        <button class="nav-item" data-page="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-item" data-page="insights"><span>⌁</span> Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><strong>Your money, your device</strong><p>Private by design. No account or server required.</p><span class="local-status"><i></i> Local storage active</span></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings & backup</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="page-eyebrow">YOUR FINANCES AT A GLANCE</div><h1 id="page-title">Overview</h1></div>
+        <div class="top-actions"><span class="offline-pill"><i></i> Offline ready</span><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">◐</button><button class="primary-btn" id="quick-add">＋ Add transaction</button></div>
+      </header>
+      <section id="page-content" aria-live="polite"></section>
+      <footer>POCKETWISE <span>•</span> PRIVATE FINANCE, SIMPLIFIED <span class="footer-right">Your data stays on this device</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transaction-dialog" class="modal">
+    <form id="transaction-form" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">TRANSACTION</div><h2 id="transaction-dialog-title">Add transaction</h2></div><button type="button" class="icon-btn" data-close="transaction-dialog">✕</button></div>
+      <input type="hidden" id="transaction-id">
+      <div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>Expense</span></label><label><input type="radio" name="type" value="income"><span>Income</span></label></div>
+      <label class="field">Description<input id="tx-description" required maxlength="80" placeholder="e.g. Groceries"></label>
+      <div class="form-grid"><label class="field">Amount<input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label class="field">Date<input id="tx-date" type="date" required></label></div>
+      <div class="form-grid"><label class="field">Category<select id="tx-category"></select></label><label class="field">Payment method<select id="tx-method"><option>Card</option><option>Cash</option><option>Bank transfer</option><option>UPI</option><option>Other</option></select></label></div>
+      <label class="field">Note <span class="muted">(optional)</span><input id="tx-note" maxlength="180" placeholder="Add a short note"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="transaction-dialog">Cancel</button><button class="primary-btn" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="goal-dialog" class="modal">
+    <form id="goal-form" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">SAVINGS PLAN</div><h2 id="goal-dialog-title">New savings goal</h2></div><button type="button" class="icon-btn" data-close="goal-dialog">✕</button></div>
+      <input type="hidden" id="goal-id">
+      <label class="field">Goal name<input id="goal-name" required maxlength="60" placeholder="e.g. Emergency fund"></label>
+      <div class="form-grid"><label class="field">Target amount<input id="goal-target" type="number" min="1" step="0.01" required></label><label class="field">Already saved<input id="goal-saved" type="number" min="0" step="0.01" value="0" required></label></div>
+      <label class="field">Target date<input id="goal-date" type="date"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="goal-dialog">Cancel</button><button class="primary-btn" type="submit">Save goal</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
