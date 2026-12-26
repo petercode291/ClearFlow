@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { totals, categoryTotals, validateTransaction } from "../src/finance.js";
+import { totals, categoryTotals, validateTransaction } from "./finance.js";
 
 const sample = [
   {id:"1",type:"income",amount:50000,date:"2026-12-01",category:"Salary"},

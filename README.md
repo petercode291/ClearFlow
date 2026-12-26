@@ -2,7 +2,7 @@
 
 A privacy-first personal budgeting app built as a static website. Track transactions, budgets, savings goals and spending patterns without an account or backend.
 
-**Live demo:** `https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/`
+**Live demo:** `https://petercode291.github.io/ClearFlow/`
 
 ## Features
 
@@ -22,11 +22,11 @@ A privacy-first personal budgeting app built as a static website. Track transact
 ```text
 Browser UI (HTML/CSS)
        |
-Application layer (src/app.js)
+Application layer (app.js)
        |
-Domain utilities (src/finance.js)
+Domain utilities (finance.js)
        |
-Repository abstraction (src/db.js)
+Repository abstraction (db.js)
        |
 IndexedDB (on this browser/device)
 ```
@@ -45,12 +45,10 @@ Open `http://localhost:8000`.
 
 ## Deploy to GitHub Pages
 
-1. Create a public GitHub repository, for example `pocketwise`.
-2. Upload the contents of this project to the repository root (not the parent folder).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. Wait for the Pages deployment. Your URL will be `https://YOUR-GITHUB-USERNAME.github.io/pocketwise/`.
+1. Push the project to the `main` branch.
+2. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. The workflow at `.github/workflows/pages.yml` deploys the site on each push to `main`.
+4. Open `https://petercode291.github.io/ClearFlow/` after the workflow finishes.
 
 If the repository is named `YOUR-GITHUB-USERNAME.github.io`, the URL is `https://YOUR-GITHUB-USERNAME.github.io/`.
 
